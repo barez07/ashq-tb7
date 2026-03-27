@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ تەلارەکەم</title>
+    <style>
+        :root {
+            --rose-red: #d90429;
+            --petal-pink: #ffc2d1;
+            --leaf-green: #2b9348;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fffafb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #444;
+        }
+
+        /* موزیک پلەیەر */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: white;
+            border: 2px solid var(--rose-red);
+            padding: 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            clip-path: ellipse(100% 80% at 50% 20%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            animation: fadeInDown 2s;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+        }
+
+        /* سوپرایزی یەکەم - شتێکی ڕاقی */
+        .quote-section {
+            max-width: 800px;
+            margin: -100px auto 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-right: 10px solid var(--rose-red);
+            position: relative;
+        }
+
+        .quote-section h2 { color: var(--rose-red); }
+
+        /* بەشی سەیران و یادگاری */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 20px; text-align: center; }
+
+        /* سوپرایزی گوڵەکان */
+        .flower-surprise {
+            background: var(--petal-pink);
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .flower-btn {
+            background: var(--rose-red);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .flower-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--rose-red); }
+
+        #flower-garden {
+            font-size: 2rem;
+            margin-top: 20px;
+            display: none;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .heart { color: var(--rose-red); display: inline-block; animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" onclick="document.getElementById('bgMusic').play()">🎵 لێدانی موزیکی هێمن</button>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>تەلار.. مانای ژیانی من ❤️</h1>
+            <p>خۆشەویستیت وەک بۆنی گوڵەباخ وایە</p>
+        </div>
+    </div>
+
+    <div class="quote-section">
+        <h2>سوپرایزی یەکەم: "پێناسەیەک بۆ عەشق" ✨</h2>
+        <p style="font-size: 1.3rem; line-height: 2; font-style: italic;">
+            "بەڵێ تەلار گیان.. عەشق لای من پێناسەیەکی کورت و کوردی هەیە: <br>
+            <strong>تۆ + من = هەموو دنیا.</strong><br>
+            تۆ تەنها بەشێک نیت لە ژیانم، تۆ هەموو ئەو هۆکارانەی کە وای کردووە دڵخۆش بم."
+        </p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=500&q=80" alt="سەیران">
+            <div class="card-body">
+                <h3>یەکەم سەیرانمان 🌳</h3>
+                <p>ئەو ڕۆژەی کە سروشت لەبەردەم جوانی تۆدا شەرمی دەکرد.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1494515426402-f1980ace7a9c?auto=format&fit=crop&w=500&q=80" alt="گوڵ">
+            <div class="card-body">
+                <h3>ئەو گوڵەی حەزت لێیەتی 🌸</h3>
+                <p>هەر گوڵێک دەبینم، یەکسەر پێکەنینە ناسکەکەی تۆم بیر دەکەوێتەوە.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="flower-surprise">
+        <h2>سوپرایزێکی تایبەت بۆ تەلار 🌷</h2>
+        <p>تەلار خان، کلیک لەسەر ئەم دوگمەیە بکە بزانە چی دەبێت</p>
+        <br>
+        <button class="flower-btn" onclick="bloomFlowers()">با باخچەکە گوڵ بگرێت</button>
+        <div id="flower-garden">
+            🌸 🌹 🌷 🌺 🌻 🌼 🌸 🌹 🌷 🌺 <br>
+            <strong>تۆ لە هەموو ئەم گوڵانە جوانتریت!</strong>
+        </div>
+    </div>
+
+    <footer>
+        <h2 style="color: var(--petal-pink);">پێشکەشە بە (خۆشەویستەکەم تەلار) <span class="heart">❤️</span></h2>
+        <p>بە عەشقەوە دروست کراوە لەلایەن: <strong>(بەڕێز)</strong></p>
+    </footer>
+
+    <script>
+        function bloomFlowers() {
+            const garden = document.getElementById('flower-garden');
+            garden.style.display = 'block';
+            alert("هەموو ئەم گوڵانە دیارین بۆت، بەڵام هیچیان بەقەد تۆ بۆنخۆش نین! 💐");
+        }
+    </script>
+
+</body>
+</html>
